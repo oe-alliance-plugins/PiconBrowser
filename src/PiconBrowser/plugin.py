@@ -1,6 +1,6 @@
 from hashlib import md5
 from os.path import exists, islink, join
-from os import remove, symlink
+from os import makedirs, remove, symlink
 
 
 from twisted.internet import reactor
@@ -368,8 +368,10 @@ class PiconBrowser:
 		serviceList = yield deferToThread(lambda: BouquetParser(BOUQUET_PATH).getServiceList())
 		print(f"[{PLUGIN_NAME}] {len(serviceList)} channel(s) found in bouquets")
 		for index, path in enumerate(paths):
-			if not exists(path):
-				print(f"[{PLUGIN_NAME}] skipping path, does not exist: {path}")
+			try:
+				makedirs(path, exist_ok=True)
+			except OSError as err:
+				print(f"[{PLUGIN_NAME}] skipping path, can't create {path}: {err}")
 				continue
 			repo = getattr(config.plugins.PiconBrowser, f"sets{index}").repo.value
 			print(f"[{PLUGIN_NAME}] syncing repo '{repo}' into '{path}'")
