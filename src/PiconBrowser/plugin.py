@@ -33,10 +33,13 @@ SCHEDULER_TIMER_KEY = "PiconBrowserSync"
 REPOS = {
 	"100-light-transparent": "https://piconbrowser.github.io/100-light-transparent",
 	"100-dark-transparent": "https://piconbrowser.github.io/100-dark-transparent",
+	"100-dark-blue": "https://piconbrowser.github.io/100-dark-blue",
 	"220-light-transparent": "https://piconbrowser.github.io/220-light-transparent",
 	"220-dark-transparent": "https://piconbrowser.github.io/220-dark-transparent",
+	"220-dark-blue": "https://piconbrowser.github.io/220-dark-blue",
 	"400-light-transparent": "https://piconbrowser.github.io/400-light-transparent",
 	"400-dark-transparent": "https://piconbrowser.github.io/400-dark-transparent",
+	"400-dark-blue": "https://piconbrowser.github.io/400-dark-blue",
 }
 
 # The repos don't publish a dedicated preview image, so a channel picon that's present in
