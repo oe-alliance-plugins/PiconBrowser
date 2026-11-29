@@ -236,17 +236,35 @@ class PiconSync:
 		# name, mapped via files.map - or, if not listed there, named after the channel
 		# name directly. files.md5 lists every real png that is actually available.
 		# srefs.map entries take precedence. They may be a sref prefix, the longest match wins.
-		srefPrefixes = sorted(srefMap, key=len, reverse=True)
+		# Lookup uses the same fallbacks as Components/Renderer/Picon.py.
+		def getSrefLogo(srefKey):
+			fields = srefKey.split("_")
+			candidates = [srefKey]
+			if len(fields) == 10:
+				if not fields[6].endswith("0000"):
+					fields[6] = f"{fields[6][:-4]}0000"
+					candidates.append("_".join(fields))
+				if fields[0] != "1":
+					fields[0] = "1"
+					candidates.append("_".join(fields))
+				if fields[2] != "1":
+					fields[2] = "1"
+					candidates.append("_".join(fields))
+			logo = next((srefMap[x] for x in candidates if x in srefMap), None)
+			if not logo:
+				logo = next((srefMap[x] for x in srefPrefixes if srefKey.startswith(f"{x}_")), None)
+			return logo
+
+		srefPrefixes = sorted([x for x in srefMap if x.count("_") < 9], key=len, reverse=True)
 		neededAliases = {}
 		missingChannels = []
 		for service in self.serviceList:
 			sref = getChannelKey(service)
 			if not sref:
 				continue
-			srefKey = sref.upper()
-			prefix = next((x for x in srefPrefixes if srefKey == x or srefKey.startswith(f"{x}_")), None)
-			if prefix and f"{srefMap[prefix]}.png" in remoteMd5:
-				neededAliases[f"{sref}.png"] = f"{srefMap[prefix]}.png"
+			logo = getSrefLogo(sref.upper())
+			if logo and f"{logo}.png" in remoteMd5:
+				neededAliases[f"{sref}.png"] = f"{logo}.png"
 				continue
 			serviceName = service.getServiceName().replace("\x80", "").replace("\x86", "").replace("\x87", "")
 			if not serviceName.strip():
