@@ -46,6 +46,7 @@ REPOS = {
 # every repo is used as a style sample instead.
 PREVIEW_IMAGE_NAME = "prosieben.png"
 PREVIEW_TMP_PATH = "/tmp/piconbrowser_preview.png"
+HDMI_IN_PICON = "hdmi_in.png"
 
 config.plugins.PiconBrowser = ConfigSubsection()
 # Read-only placeholder (single blank choice) for the setup entry that explains the
@@ -238,6 +239,10 @@ class PiconSync:
 		for service in self.serviceList:
 			sref = getChannelKey(service)
 			if not sref:
+				continue
+			if sref.startswith("8192_"):  # HDMI-IN, service name varies
+				if HDMI_IN_PICON in remoteMd5:
+					neededAliases[f"{sref}.png"] = HDMI_IN_PICON
 				continue
 			serviceName = service.getServiceName().replace("\x80", "").replace("\x86", "").replace("\x87", "")
 			if not serviceName.strip():

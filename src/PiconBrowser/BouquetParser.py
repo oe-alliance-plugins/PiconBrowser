@@ -80,7 +80,7 @@ class BouquetParser:
 		if self.excludeIptv:
 			sref = service.toString()
 			fields = sref.split(":", 10)[:10]
-			if fields[0] != "1":
+			if fields[0] not in ("1", "8192"):
 				return None
 			sref = f"{':'.join(fields)}:"
 			return ServiceReference(sref)
