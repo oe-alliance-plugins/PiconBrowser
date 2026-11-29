@@ -46,7 +46,6 @@ REPOS = {
 # every repo is used as a style sample instead.
 PREVIEW_IMAGE_NAME = "prosieben.png"
 PREVIEW_TMP_PATH = "/tmp/piconbrowser_preview.png"
-HDMI_IN_PICON = "hdmi_in.png"
 
 config.plugins.PiconBrowser = ConfigSubsection()
 # Read-only placeholder (single blank choice) for the setup entry that explains the
@@ -207,8 +206,10 @@ class PiconSync:
 		print(f"[{PLUGIN_NAME}] {len(remoteMd5)} entrie(s) in {self.repoUrl}/info/files.md5")
 		remoteMap = yield self._fetchMap(f"{self.repoUrl}/info/files.map")
 		print(f"[{PLUGIN_NAME}] {len(remoteMap)} entrie(s) in {self.repoUrl}/info/files.map")
+		srefMap = yield self._fetchSrefMap(f"{self.repoUrl}/info/srefs.map")
+		print(f"[{PLUGIN_NAME}] {len(srefMap)} entrie(s) in {self.repoUrl}/info/srefs.map")
 
-		neededReal, neededAliases, missingChannels = self._determineNeededPicons(remoteMd5, remoteMap)
+		neededReal, neededAliases, missingChannels = self._determineNeededPicons(remoteMd5, remoteMap, srefMap)
 		print(f"[{PLUGIN_NAME}] {len(neededReal)} real picon(s), {len(neededAliases)} alias(es), {len(missingChannels)} missing")
 
 		existing = {name for name in neededReal if exists(join(self.localPath, name))}
@@ -229,20 +230,23 @@ class PiconSync:
 
 		return len(missing), len(changed), len(missingChannels)
 
-	def _determineNeededPicons(self, remoteMd5, remoteMap):
+	def _determineNeededPicons(self, remoteMd5, remoteMap, srefMap):
 		# The local picon is always saved under the service reference (sref) name, since
 		# that's what enigma2 looks up. The actual file on git is named after the channel
 		# name, mapped via files.map - or, if not listed there, named after the channel
 		# name directly. files.md5 lists every real png that is actually available.
+		# srefs.map entries take precedence. They may be a sref prefix, the longest match wins.
+		srefPrefixes = sorted(srefMap, key=len, reverse=True)
 		neededAliases = {}
 		missingChannels = []
 		for service in self.serviceList:
 			sref = getChannelKey(service)
 			if not sref:
 				continue
-			if sref.startswith("8192_"):  # HDMI-IN, service name varies
-				if HDMI_IN_PICON in remoteMd5:
-					neededAliases[f"{sref}.png"] = HDMI_IN_PICON
+			srefKey = sref.upper()
+			prefix = next((x for x in srefPrefixes if srefKey == x or srefKey.startswith(f"{x}_")), None)
+			if prefix and f"{srefMap[prefix]}.png" in remoteMd5:
+				neededAliases[f"{sref}.png"] = f"{srefMap[prefix]}.png"
 				continue
 			serviceName = service.getServiceName().replace("\x80", "").replace("\x86", "").replace("\x87", "")
 			if not serviceName.strip():
@@ -286,6 +290,16 @@ class PiconSync:
 				target, source = parts
 				result[target] = source
 		return result
+
+	@inlineCallbacks
+	def _fetchSrefMap(self, url):
+		# Optional file, a missing or broken one must not stop the sync.
+		try:
+			result = yield self._fetchMap(url)
+		except Exception as err:
+			print(f"[{PLUGIN_NAME}] {url} not available: {err}")
+			result = {}
+		return {x.strip().upper(): y.strip() for x, y in result.items() if not x.startswith("#")}
 
 	@inlineCallbacks
 	def _fetchText(self, url):
