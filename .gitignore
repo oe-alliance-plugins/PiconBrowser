@@ -1,2 +1,19 @@
 *.pyc
+__pycache__/
 .DS_Store
+.ruff_cache/
+.vscode/
+
+# output of setup.py, the mo files are compiled from the po files
+build/
+dist/
+*.egg-info/
+*.mo
+
+# transient files from locale/updatepot.sh
+*.pot.bak
+*.pot.tmp1
+*.pot.tmp2
+*-py.pot
+*-xml.pot
+*-py.files

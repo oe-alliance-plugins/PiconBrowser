@@ -73,7 +73,8 @@ def getActivePiconPaths():
 
 class PiconBrowserSetup(Setup):
 	def __init__(self, session):
-		Setup.__init__(self, session, "PiconBrowser", plugin="Extensions/PiconBrowser", PluginLanguageDomain=PluginLanguageDomain)
+		# The language domain without a keyword: updatepot.sh searches the sources for its assignment.
+		Setup.__init__(self, session, "PiconBrowser", "Extensions/PiconBrowser", PluginLanguageDomain)
 		self["key_blue"] = StaticText(_("Sync now"))
 		self["infoActions"] = HelpableActionMap(self, ["InfoActions"], {
 			"info": (self.showPreview, _("Show a preview image for each picon repo")),
@@ -430,7 +431,7 @@ class PiconBrowser:
 	def openSetup(self):
 		self.session.openWithCallback(self._setupClosed, PiconBrowserSetup)
 
-	def _setupClosed(self):
+	def _setupClosed(self, *args):  # Setup returns True when all menus are closed (long EXIT).
 		pass
 
 	def shutdown(self):
@@ -456,7 +457,7 @@ def Plugins(**kwargs):
 	return [
 		PluginDescriptor(
 			name=PLUGIN_NAME,
-			description=_("PiconBrowser description"),
+			description=_("Downloads picons for the channels of your bouquets and keeps them up to date"),
 			icon=resolveFilename(SCOPE_CURRENT_PLUGIN, "Extensions/PiconBrowser/plugin.png"),
 			where=PluginDescriptor.WHERE_PLUGINMENU,
 			fnc=main,
