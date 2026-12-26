@@ -1,12 +1,14 @@
 #!/bin/sh
 echo ""
 
-pushd $(dirname "$0")/../src/*/locale
+# cd instead of pushd: /bin/sh is dash on Ubuntu, which has no pushd
+root=$(pwd)
+cd "$(dirname "$0")"/../src/*/locale || exit 1
 ./updatepot.sh
-popd
+cd "$root" || exit 1
 
 git add -u
-git add *
+git add -- ./*
 git commit -m "PO/POT update"
 
 echo "PO Update Done!"

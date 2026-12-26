@@ -1,0 +1,87 @@
+# Dutch translation of PiconBrowser.
+# This file is distributed under the same license as the PiconBrowser package.
+# Snoete, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PiconBrowser\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-26 21:27+0100\n"
+"PO-Revision-Date: 2026-11-08 16:15+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Poedit 3.10\n"
+
+msgid "A picon sync is already running."
+msgstr "Er is al een picon-synchronisatie bezig."
+
+msgid "Close the preview"
+msgstr "Sluit de preview"
+
+msgid "Downloads picons for the channels of your bouquets and keeps them up to date"
+msgstr ""
+
+msgid "Exclude IPTV"
+msgstr "IPTV uitsluiten"
+
+msgid "Exclude IPTV services from the channel list used to determine which picons are needed."
+msgstr "Sluit IPTV-zenders uit van de zenderlijst die wordt gebruikt om te bepalen welke picons nodig zijn."
+
+msgid "Exclude Radio"
+msgstr "Radio uitsluiten"
+
+msgid "Exclude radio services from the channel list used to determine which picons are needed."
+msgstr "Sluit radio-zenders uit van de zenderlijst die wordt gebruikt om te bepalen welke picons nodig zijn."
+
+msgid "Local directory the picons are downloaded to (Single-path mode)."
+msgstr "Lokale map waar de picons in gedownload worden (Single-path modus)."
+
+msgid "Picon Browser Settings"
+msgstr "Picon Browser instellingen"
+
+msgid "Picon Browser Sync"
+msgstr "Picon Browser synchronisatie"
+
+msgid "Picon path"
+msgstr "Picon pad"
+
+msgid "Picon repo for path %s"
+msgstr "Picon repo voor pad %s"
+
+msgid "Picon sync started in the background."
+msgstr "Picon synchronisatie is op de achtergrond gestart."
+
+msgid "Scheduled sync"
+msgstr "Geplande synchronisatie"
+
+msgid "Select Picon Directory"
+msgstr "Picon map selecteren"
+
+msgid "Select the picon repo to download into Picon path %s (see Picon Settings)."
+msgstr "Selecteer de picon-repo om te downloaden naar het picon-pad %s (zie Picon instellingen)."
+
+msgid "Show a preview image for each picon repo"
+msgstr "Een preview tonen van elke picon repo"
+
+msgid "Show the next repo's preview"
+msgstr "De volgende repo preview tonen"
+
+msgid "Show the previous repo's preview"
+msgstr "De vorige repo preview tonen"
+
+msgid "Start a manual picon sync now"
+msgstr "Een handmatige picon synchronisatie starten"
+
+msgid "Sync now"
+msgstr "Nu synchroniseren"
+
+msgid "This plugin does not sync automatically. Add a 'Picon Browser Sync' task in the Scheduler plugin to run the sync periodically."
+msgstr "Deze plugin synchroniseert niet automatisch. Voeg een 'Picon Browser synchronisatie' taak toe in de Scheduler-plugin om de synchronisatie periodiek uit te voeren."
+
+msgid "What do you want to set as the picon location?"
+msgstr "Welke locatie wilt u instellen voor het opslaan van picons?"
